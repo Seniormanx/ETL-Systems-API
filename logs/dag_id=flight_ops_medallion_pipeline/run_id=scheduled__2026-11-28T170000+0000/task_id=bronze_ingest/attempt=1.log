@@ -1,0 +1,76 @@
+[2026-11-28T17:45:05.246+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-28T17:45:05.296+0000] {taskinstance.py:2632} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flight_ops_medallion_pipeline.bronze_ingest scheduled__2026-11-28T17:00:00+00:00 [queued]>
+[2026-11-28T17:45:05.319+0000] {taskinstance.py:2632} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flight_ops_medallion_pipeline.bronze_ingest scheduled__2026-11-28T17:00:00+00:00 [queued]>
+[2026-11-28T17:45:05.323+0000] {taskinstance.py:2885} INFO - Starting attempt 1 of 2
+[2026-11-28T17:45:05.354+0000] {taskinstance.py:2908} INFO - Executing <Task(PythonOperator): bronze_ingest> on 2026-11-28 17:00:00+00:00
+[2026-11-28T17:45:05.362+0000] {standard_task_runner.py:72} INFO - Started process 117 to run task
+[2026-11-28T17:45:05.385+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'flight_ops_medallion_pipeline', 'bronze_ingest', 'scheduled__2026-11-28T17:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/flight-pipeline.py', '--cfg-path', '/tmp/tmpcwx356y0']
+[2026-11-28T17:45:05.397+0000] {standard_task_runner.py:105} INFO - Job 2: Subtask bronze_ingest
+[2026-11-28T17:45:05.778+0000] {task_command.py:467} INFO - Running <TaskInstance: flight_ops_medallion_pipeline.bronze_ingest scheduled__2026-11-28T17:00:00+00:00 [running]> on host af2b9fc4ad93
+[2026-11-28T17:45:06.240+0000] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='flight_ops_medallion_pipeline' AIRFLOW_CTX_TASK_ID='bronze_ingest' AIRFLOW_CTX_EXECUTION_DATE='2026-11-28T17:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-28T17:00:00+00:00'
+[2026-11-28T17:45:06.253+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-11-28T17:47:42.905+0000] {taskinstance.py:3337} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 776, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/baseoperator.py", line 425, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+  File "/opt/airflow/scripts/bronze_ingest.py", line 19, in run_bronze_ingestion
+    with open(path, "w") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/opt/airflow/data/bronze/flights_20261128174742.json'
+[2026-11-28T17:47:42.950+0000] {taskinstance.py:1242} INFO - Marking task as UP_FOR_RETRY. dag_id=flight_ops_medallion_pipeline, task_id=bronze_ingest, run_id=scheduled__2026-11-28T17:00:00+00:00, execution_date=20261128T170000, start_date=20261128T174505, end_date=20261128T174742
+[2026-11-28T17:47:43.029+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-11-28T17:47:43.032+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 2 for task bronze_ingest ([Errno 2] No such file or directory: '/opt/airflow/data/bronze/flights_20261128174742.json'; 117)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 3030, in _run_raw_task
+    return _run_raw_task(
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 282, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 3185, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 3209, in _execute_task
+    return _execute_task(self, context, task_orig)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 776, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/baseoperator.py", line 425, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+  File "/opt/airflow/scripts/bronze_ingest.py", line 19, in run_bronze_ingestion
+    with open(path, "w") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/opt/airflow/data/bronze/flights_20261128174742.json'
+[2026-11-28T17:47:43.059+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-11-28T17:47:43.097+0000] {taskinstance.py:3925} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-11-28T17:47:43.103+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
