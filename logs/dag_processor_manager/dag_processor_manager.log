@@ -1,0 +1,15 @@
+[2026-11-28T16:30:12.878+0000] {manager.py:483} INFO - Processing files using up to 2 processes at a time 
+[2026-11-28T16:30:12.894+0000] {manager.py:484} INFO - Process each file at most once every 30 seconds
+[2026-11-28T16:30:12.899+0000] {manager.py:485} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2026-11-28T16:30:12.951+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-11-28T16:30:12.975+0000] {manager.py:824} INFO - There are 0 files in /opt/airflow/dags
+[2026-11-28T16:35:13.175+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-11-28T16:35:13.361+0000] {manager.py:824} INFO - There are 0 files in /opt/airflow/dags
+[2026-11-28T16:40:13.292+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-11-28T16:40:13.339+0000] {manager.py:824} INFO - There are 0 files in /opt/airflow/dags
+[2026-11-28T16:45:14.051+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-11-28T16:45:14.077+0000] {manager.py:824} INFO - There are 0 files in /opt/airflow/dags
+[2026-11-28T16:50:14.219+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-11-28T16:50:14.233+0000] {manager.py:824} INFO - There are 0 files in /opt/airflow/dags
+[2026-11-28T16:55:15.116+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-11-28T16:55:15.223+0000] {manager.py:824} INFO - There are 0 files in /opt/airflow/dags
