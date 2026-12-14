@@ -1,4 +1,4 @@
-import pandas as pd 
+import pandas as pd  # pyright: ignore[reportMissingModuleSource]
 from pathlib import Path
 
 def run_gold_aggregate(**context):
